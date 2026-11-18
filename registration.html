@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student registration form with HTML5 validation">
+  <title>Student Registration Form</title>
+</head>
+<body>
+  <header>
+    <h1>Student Registration Form</h1>
+    <p>Fields marked * are required.</p>
+  </header>
+
+  <main>
+    <form id="studentRegistrationForm" action="#" method="post">
+
+      <fieldset>
+        <legend>Personal Details</legend>
+
+        <p>
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" name="fullName"
+                 required minlength="3" maxlength="50"
+                 pattern="[A-Za-z ]+" title="Only letters and spaces, 3 to 50 characters"
+                 placeholder="Enter your full name" autocomplete="name">
+        </p>
+
+        <p>
+          <label for="emailAddress">Email Address *</label>
+          <input type="email" id="emailAddress" name="emailAddress"
+                 required placeholder="name@example.com" autocomplete="email">
+        </p>
+
+        <p>
+          <label for="mobileNumber">Mobile Number *</label>
+          <input type="tel" id="mobileNumber" name="mobileNumber"
+                 required pattern="[6-9][0-9]{9}" maxlength="10"
+                 title="Enter a 10 digit Indian mobile number starting with 6, 7, 8 or 9"
+                 placeholder="10 digit mobile number" autocomplete="tel">
+        </p>
+
+        <p>
+          <label for="dateOfBirth">Date of Birth *</label>
+          <input type="date" id="dateOfBirth" name="dateOfBirth"
+                 required min="1990-01-01" max="2010-12-31">
+        </p>
+
+        <p id="genderLabel">Gender *</p>
+        <div role="radiogroup" aria-labelledby="genderLabel">
+          <input type="radio" id="genderMale" name="gender" value="male" required>
+          <label for="genderMale">Male</label>
+          <input type="radio" id="genderFemale" name="gender" value="female">
+          <label for="genderFemale">Female</label>
+          <input type="radio" id="genderOther" name="gender" value="other">
+          <label for="genderOther">Other</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Academic Details</legend>
+
+        <p>
+          <label for="courseName">Course *</label>
+          <select id="courseName" name="courseName" required>
+            <option value="">-- Select a course --</option>
+            <option value="btech-aiml">B.Tech AI and ML</option>
+            <option value="btech-cse">B.Tech CSE</option>
+            <option value="bca">BCA</option>
+            <option value="bsc-cs">B.Sc Computer Science</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="enrollmentNumber">Enrollment Number *</label>
+          <input type="text" id="enrollmentNumber" name="enrollmentNumber"
+                 required pattern="[0-9]{10}" maxlength="10"
+                 title="Enter your 10 digit enrollment number">
+        </p>
+
+        <p>
+          <label for="tenthPercentage">Class X Percentage *</label>
+          <input type="number" id="tenthPercentage" name="tenthPercentage"
+                 required min="33" max="100" step="0.01">
+        </p>
+
+        <p>
+          <label for="twelfthPercentage">Class XII Percentage *</label>
+          <input type="number" id="twelfthPercentage" name="twelfthPercentage"
+                 required min="33" max="100" step="0.01">
+        </p>
+
+        <p>
+          <label for="skillLevel">Programming Confidence (1 to 10)</label>
+          <input type="range" id="skillLevel" name="skillLevel" min="1" max="10" value="5">
+        </p>
+
+        <p id="interestLabel">Areas of Interest</p>
+        <div role="group" aria-labelledby="interestLabel">
+          <input type="checkbox" id="interestWeb" name="interests" value="web-development">
+          <label for="interestWeb">Web Development</label>
+          <input type="checkbox" id="interestAI" name="interests" value="artificial-intelligence">
+          <label for="interestAI">Artificial Intelligence</label>
+          <input type="checkbox" id="interestDSA" name="interests" value="data-structures">
+          <label for="interestDSA">Data Structures</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Account Details</legend>
+
+        <p>
+          <label for="userPassword">Password *</label>
+          <input type="password" id="userPassword" name="userPassword"
+                 required minlength="8" maxlength="20"
+                 pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,20}"
+                 title="8 to 20 characters with at least one uppercase letter, one lowercase letter and one number"
+                 autocomplete="new-password">
+        </p>
+
+        <p>
+          <label for="profilePhoto">Profile Photo</label>
+          <input type="file" id="profilePhoto" name="profilePhoto" accept="image/png, image/jpeg">
+        </p>
+
+        <p>
+          <label for="personalWebsite">Personal Website or GitHub</label>
+          <input type="url" id="personalWebsite" name="personalWebsite" placeholder="https://github.com/your-username">
+        </p>
+
+        <p>
+          <label for="aboutYourself">About Yourself</label><br>
+          <textarea id="aboutYourself" name="aboutYourself" rows="4" cols="40" maxlength="300"
+                    placeholder="Write 2 to 3 lines about yourself"></textarea>
+        </p>
+      </fieldset>
+
+      <p>
+        <input type="checkbox" id="termsAccepted" name="termsAccepted" required>
+        <label for="termsAccepted">I confirm that the details above are correct *</label>
+      </p>
+
+      <button type="submit">Register</button>
+      <button type="reset">Clear Form</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>Internet and Web Basics Lab (ESC-101L)</p>
+  </footer>
+</body>
+</html>
